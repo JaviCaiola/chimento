@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAM Internacional | Primicias y Escándalos</title>
+    <style>
+        /* --- Estilos Generales y Variables --- */
+        :root {
+            --primary-red: #D32F2F;
+            --urgent-red: #ff0000;
+            --dark-bg: #1a1a1a;
+            --text-light: #f4f4f4;
+            --highlight-yellow: #ffeb3b;
+        }
+
+        body {
+            font-family: 'Arial Narrow', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        .container { width: 90%; max-width: 1100px; margin: auto; }
+        .btn { display: inline-block; padding: 10px 20px; background: var(--primary-red); color: white; font-weight: bold; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.3s;}
+        .btn:hover { background: darkred; }
+        .text-red { color: var(--primary-red); }
+
+        /* --- Header y Navegación --- */
+        header {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 1rem 0;
+            border-bottom: 5px solid var(--primary-red);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-shadow: 2px 2px 0px #fff;
+        }
+        .logo span { color: white; font-size: 1.5rem; text-shadow: none;}
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        nav ul li { margin-left: 20px; font-weight: bold; font-size: 0.9rem;}
+        nav ul li a:hover { color: var(--primary-red); }
+        .vip-link { color: var(--highlight-yellow) !important; border-bottom: 2px solid var(--highlight-yellow); }
+
+        /* --- Sección Hero: Noticia Principal --- */
+        .breaking-banner {
+            background-color: var(--urgent-red);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.8;} 100% {opacity: 1;} }
+
+        .hero-section {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 3px solid #ccc;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media(min-width: 768px) {
+             .hero-grid { grid-template-columns: 3fr 2fr; }
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            /* Placeholder para la imagen de Brad Pitt */
+            background-image: url('./Gemini_Generated_Image_s7zgt6s7zgt6s7zg.png');
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--dark-bg);
+        }
+
+        .main-headline {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--dark-bg);
+        }
+
+        .quote-box {
+            background: var(--highlight-yellow);
+            padding: 15px;
+            font-size: 1.2rem;
+            font-style: italic;
+            border-left: 5px solid var(--dark-bg);
+            margin: 20px 0;
+        }
+
+        /* --- Ticker de Noticias (Marquee) --- */
+        .ticker-wrap {
+            background: var(--dark-bg);
+            color: var(--highlight-yellow);
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 3px solid var(--primary-red);
+            border-bottom: 3px solid var(--primary-red);
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding-right: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .ticker-item strong { color: white; }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* --- Sección Bombas (Tabla) --- */
+        .bombs-section {
+            padding: 40px 0;
+            background: #fff;
+        }
+        .bombs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 2px solid var(--dark-bg);
+        }
+        .bombs-table th {
+            background: var(--primary-red);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        .bombs-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .bombs-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .fuego { font-size: 1.3rem; }
+
+        /* --- Sección Paparazzi --- */
+        .paparazzi-section {
+            padding: 40px 0;
+            background: var(--dark-bg);
+            color: white;
+        }
+        .paparazzi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .photo-card {
+            background: white;
+            color: var(--dark-bg);
+            padding: 10px;
+            transform: rotate(-2deg);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .photo-card:hover {
+             transform: rotate(0deg) scale(1.05);
+             z-index: 10;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #ccc;
+        }
+        .photo-card h4 {
+            margin-top: 10px;
+            color: var(--primary-red);
+        }
+
+        /* --- Footer VIP --- */
+        footer {
+            background: #000;
+            color: var(--text-light);
+            padding: 50px 0 20px;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://placehold.co/1200x600/222/333?text=VIP+PARTY+BACKGROUND');
+            background-size: cover;
+        }
+        .vip-box {
+            background: rgba(211, 47, 47, 0.9);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            border: 3px solid var(--highlight-yellow);
+        }
+        .vip-box h2 { color: var(--highlight-yellow); font-size: 2.5rem; }
+        .vip-form input[type="email"] {
+            padding: 15px;
+            width: 70%;
+            font-size: 1rem;
+            border: none;
+            margin-right: -5px;
+        }
+        .vip-form button {
+            padding: 15px 25px;
+            background: var(--highlight-yellow);
+            color: var(--dark-bg);
+            font-weight: bold;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .legal-links { font-size: 0.8rem; color: #777; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">💣 LAM <span>La Agencia Mundial</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">[PRIMICIAS]</a></li>
+                    <li><a href="#">[ROMANCES]</a></li>
+                    <li><a href="#">[ESCÁNDALOS]</a></li>
+                    <li><a href="#" class="vip-link">[ÚNETE AL CLUB VIP]</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breaking-banner">
+        🚨 ÚLTIMO MOMENTO: EL ESCÁNDALO DEL SIGLO 🚨
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h3>¿BRAD PITT ABANDONA HOLLYWOOD PARA SIEMPRE?</h3>
+                    <h1 class="main-headline text-red">"ME VOY A VIVIR A UNA GRANJA DE ALPACAS EN JUJUY"</h1>
+                    <p>Habría confesado el actor entre lágrimas.</p>
+                    
+                    <div class="quote-box">
+                        "Ya no quiero Oscars, solo quiero paz y mate amargo" — Declaración filtrada por su jardinero.
+                    </div>
+
+                    <p><strong>La noticia que sacude al mundo:</strong> Fuentes exclusivas de LAM confirman que el galán de 60 años ha vendido todas sus propiedades en Los Ángeles. ¿La razón? Un supuesto romance secreto con una aristócrata argentina que le enseñó a tejer.</p>
+                    <br>
+                    <a href="#" class="btn">LEER LA NOTA COMPLETA Y VER FOTOS 👉</a>
+                </div>
+                <div class="hero-img">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">🔥 EL TICKER DEL CHISME (Actualizado hace 2 min) 🔥</span>
+            <span class="ticker-item">🔴 <strong>TAYLOR SWIFT:</strong> Rompe con Travis Kelce porque él "no quiso escribir una canción sobre su gato".</span>
+            <span class="ticker-item">🔴 <strong>ELON MUSK:</strong> Compra la Luna para filmar un reality show de supervivencia con influencers.</span>
+            <span class="ticker-item">🔴 <strong>SHAKIRA:</strong> Se filtra que está saliendo con un astronauta de la NASA. "Esta vez quiero espacio de verdad".</span>
+            <span class="ticker-item">🔴 <strong>ULTIMO MOMENTO:</strong> Brad Pitt visto comprando yerba en Purmamarca.</span>
+        </div>
+    </div>
+
+    <section class="bombs-section">
+        <div class="container">
+            <h2 class="text-red">💣 BOMBAS DE LA SEMANA</h2>
+            <p>Solo en LAM Internacional</p>
+
+            <table class="bombs-table">
+                <thead>
+                    <tr>
+                        <th>Famoso</th>
+                        <th>Nivel de Fuego</th>
+                        <th>Detalle Jugoso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Harry Styles</strong></td>
+                        <td><span class="fuego">🔥🔥🔥🔥🔥</span></td>
+                        <td>Fue visto comprando ropa en una tienda de segunda mano disfrazado de anciana para no ser reconocido.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dua Lipa</strong></td>
+                        <td><span class="fuego">🔥🔥🔥</span></td>
+                        <td>Anuncia que su próximo álbum será de <em>Heavy Metal</em> tras una epifanía espiritual en el Himalaya.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tom Cruise</strong></td>
+                        <td><span class="fuego">🔥🔥🔥🔥</span></td>
+                        <td>Se somete a una cirugía para <em>bajar</em> de estatura y poder interpretar a un Hobbit en la nueva saga del Señor de los Anillos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kylie Jenner</strong></td>
+                        <td><span class="fuego">🔥🔥🔥🔥🔥</span></td>
+                        <td>Lanza una línea de cosméticos invisible: "Es para resaltar tu belleza interior", cuesta $500 dólares el frasco vacío.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="paparazzi-section">
+        <div class="container">
+            <h2>📸 PAPARAZZI CAM: LO QUE ELLOS NO QUIEREN QUE VEAS</h2>
+            
+            <div class="paparazzi-grid">
+                <div class="photo-card" style="transform: rotate(-3deg);">
+                    <img src="https://placehold.co/400x300/333/FFF?text=FOTO+BORROSA+REINA+LETIZIA" alt="Reina Letizia comiendo hamburguesa">
+                    <h4>¿ES ELLA? LA REINA LETIZIA EN UN FAST FOOD</h4>
+                    <p>Olvida el protocolo. Captada a las 3:00 AM tras una gala. Pidió agrandar las papas.</p>
+                </div>
+
+                <div class="photo-card" style="transform: rotate(2deg);">
+                    <img src="https://placehold.co/400x300/7a2e2e/FFF?text=JUSTIN+BIEBER+TRAJE+DE+CARNE" alt="Justin Bieber traje de carne">
+                    <h4>EL NUEVO LOOK "CARNÍVORO" DE JUSTIN</h4>
+                    <p>¿Homenaje a Lady Gaga? Asistió a misa con un traje hecho de jamón serrano auténtico.</p>
+                </div>
+
+                <div class="photo-card" style="transform: rotate(-1deg);">
+                    <img src="https://placehold.co/400x300/222/FFF?text=LEO+DICAPRIO+YATE" alt="Fiesta en Yate">
+                    <h4>LA FIESTA PROHIBIDA DE LEO DICAPRIO</h4>
+                    <p>Imágenes exclusivas desde el dron de LAM sobre el yate donde se prohibieron los celulares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="vip-box">
+                <h2>🔒 ZONA PROHIBIDA: SOLO PARA SOCIOS</h2>
+                <p>¿Quieres saber qué pasó realmente en la fiesta privada de Leonardo DiCaprio? Suscríbete al NEWSLETTER VIP de LAM.</p>
+                <ul style="list-style: none; padding: 0; text-align: left; display: inline-block; margin-bottom: 20px;">
+                    <li>✅ Sin censura.</li>
+                    <li>✅ Sin confirmación oficial (pero 99% real).</li>
+                    <li>✅ Directo a tu WhatsApp/Email.</li>
+                </ul>
+                <div class="vip-form">
+                    <input type="email" placeholder="Ingresa tu email aquí...">
+                    <button>QUIERO SUSCRIBIRME YA</button>
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 10px;">*(Prometemos no contarle a nadie que te encanta el chisme)*</p>
+            </div>
+
+            <div class="legal-links">
+                <p>LAM Internacional © 2024</p>
+                <p>Política de Privacidad | Términos de Uso | Desmentir Rumores (Enlace roto)</p>
+                <p>Sede Central: Algún lugar oculto en Hollywood Hills.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
